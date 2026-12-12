@@ -1,0 +1,35 @@
+name: Build Windows exe
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "v1.0.0"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install "pyxel[app2exe]==3.0.6"
+      - run: pyxel package game game/Game.py
+      - run: pyxel app2exe game.pyxapp
+      - name: zipにまとめる
+        shell: pwsh
+        run: |
+          python -c "import pyxel,os,shutil; shutil.copy(os.path.join(os.path.dirname(pyxel.__file__),'LICENSE'),'dist/game/PYXEL_LICENSE.txt')"
+          Compress-Archive -Path dist/game -DestinationPath GoesBlack-windows.zip
+      - name: Releasesに公開する
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: gh release create $env:TAG GoesBlack-windows.zip --title $env:TAG --notes "Windows版です。zipを展開して game.exe を実行してください。" --target $env:GITHUB_SHA
