@@ -4,7 +4,7 @@ Python のレトロゲームエンジン [Pyxel](https://github.com/kitao/pyxel)
 
 ## 遊び方
 
-- **ブラウザ**：https://f1one1.github.io/GOESBLACK/　から実行します。
+- **ブラウザ**：https://f1one1.github.io/GOESBLACK/
 - **Windows**：[Releases](../../releases) から zip をダウンロードし、展開して `game.exe` を実行してください。
 
 ## ルール説明
